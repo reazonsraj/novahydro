@@ -80,6 +80,13 @@ export function Can({
     };
   }, [metal, darkMetal]);
 
+  // The wordmark sits at texture u=0.5, which on a default cylinder faces -Z
+  // (away from the +Z camera). Start the can turned 180° so the NOVAHYDRO band
+  // faces the viewer at load, then auto-rotate from there.
+  useEffect(() => {
+    if (group.current) group.current.rotation.y = Math.PI;
+  }, []);
+
   useFrame((_, dt) => {
     const g = group.current;
     if (!g) return;
