@@ -23,4 +23,9 @@ body { background: radial-gradient(1200px 800px at 70% -10%, #0d2240 0%, #0a1626
   .glow-aqua { box-shadow: 0 0 60px -10px rgba(40,224,212,0.55); }
   .text-gradient { background: linear-gradient(90deg,#28e0d4,#1e6fff); -webkit-background-clip:text; background-clip:text; color:transparent; }
 }
+@keyframes nh-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
