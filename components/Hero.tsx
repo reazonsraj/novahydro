@@ -65,7 +65,7 @@ export function Hero() {
       ref={root}
       className="relative flex min-h-[88vh] items-center overflow-hidden px-6 py-20 lg:min-h-screen lg:py-0"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-6">
         {/* LEFT — copy */}
         <div className="relative z-10 text-center lg:text-left">
           <p className="text-xs font-semibold tracking-[0.35em] text-aqua sm:text-sm">
@@ -98,15 +98,15 @@ export function Hero() {
         </div>
 
         {/* RIGHT — capability-gated product visual */}
-        <div className="relative flex h-[420px] items-center justify-center sm:h-[520px] lg:h-[640px]">
+        <div className="relative flex h-[460px] items-center justify-center sm:h-[580px] lg:h-[720px] lg:-mr-4">
           {/* Large blurred aqua radial glow behind the can (parallax target). */}
           <div
             ref={glowRef}
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
             style={{
               background:
-                "radial-gradient(circle, rgba(40,224,212,0.30) 0%, rgba(30,111,255,0.14) 45%, transparent 70%)",
+                "radial-gradient(circle, rgba(40,224,212,0.42) 0%, rgba(30,111,255,0.20) 42%, transparent 70%)",
             }}
           />
 

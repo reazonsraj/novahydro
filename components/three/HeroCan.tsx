@@ -21,17 +21,33 @@ export default function HeroCan() {
   const tilt = useMouseTilt();
 
   return (
-    <CanScene className="!absolute inset-0" cameraPosition={[0, 0, 6.2]} fov={36}>
+    <CanScene
+      className="!absolute inset-0"
+      cameraPosition={[0, 0, 5.6]}
+      fov={36}
+      bloomIntensity={0.95}
+    >
       {/* Soft emissive aqua energy ring behind/around the can. Tilted so it
           reads as an orbit; emissive so Bloom gives it a glowing halo. */}
-      <mesh position={[0, -0.05, -0.4]} rotation={[Math.PI * 0.46, 0, 0]}>
-        <torusGeometry args={[2.05, 0.035, 24, 160]} />
+      <mesh position={[0, -0.05, -0.5]} rotation={[Math.PI * 0.46, 0, 0]}>
+        <torusGeometry args={[2.35, 0.045, 24, 180]} />
         <meshStandardMaterial
           color={brand.aqua}
           emissive={brand.aqua}
-          emissiveIntensity={2.4}
+          emissiveIntensity={3}
           metalness={0.2}
           roughness={0.35}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Faint second halo ring further back for added depth/drama. */}
+      <mesh position={[0, -0.05, -1.1]} rotation={[Math.PI * 0.46, 0, 0]}>
+        <torusGeometry args={[2.95, 0.02, 16, 160]} />
+        <meshStandardMaterial
+          color={brand.blue}
+          emissive={brand.blue}
+          emissiveIntensity={1.8}
           toneMapped={false}
         />
       </mesh>
@@ -39,7 +55,10 @@ export default function HeroCan() {
       <WaterParticles />
       <FloatingIcons />
 
-      <Can flavour="glacier" name="Blue Glacier" rotationSpeed={0.5} tilt={tilt} />
+      {/* Scale the can up so it commands the hero. */}
+      <group scale={1.08}>
+        <Can flavour="glacier" name="Blue Glacier" rotationSpeed={0.5} tilt={tilt} />
+      </group>
     </CanScene>
   );
 }
