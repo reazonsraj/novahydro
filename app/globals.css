@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 theme configuration. The plan targets a v3 `tailwind.config.ts`,
+ * but this project scaffolded with Tailwind v4, where theme extension lives in
+ * CSS via `@theme`. Brand palette (navy/blue/aqua/silver) + a clean sans font
+ * are registered here so `bg-navy`, `text-aqua`, `font-sans`, etc. all work.
+ */
+@theme {
+  --color-navy: #0a1626;
+  --color-navy2: #0d1f33;
+  --color-blue: #1e6fff;
+  --color-aqua: #28e0d4;
+  --color-silver: #c9d4e0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { --navy:#0a1626; --blue:#1e6fff; --aqua:#28e0d4; --silver:#c9d4e0; }
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(1200px 800px at 70% -10%, #0d2240 0%, #0a1626 55%, #07101d 100%); color: #eaf2ff; overflow-x: hidden; }
+@layer utilities {
+  .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); }
+  .glow-aqua { box-shadow: 0 0 60px -10px rgba(40,224,212,0.55); }
+  .text-gradient { background: linear-gradient(90deg,#28e0d4,#1e6fff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+}
+@keyframes nh-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

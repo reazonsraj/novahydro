@@ -5,3 +5,7 @@ dist
 .DS_Store
 *.log
 .env*
+
+# Visual-verification artifacts (large PNGs) — keep scripts/shoot.mjs, not the output
+screenshots/
+# Playwright browser cache lives in ~/Library/Caches/ms-playwright (machine-global)
